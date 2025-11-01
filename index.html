@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediPanacea Rwanda - Your Trusted Partner in Health & Wellness</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        :root {
+            --primary-blue: #007BFF;
+            --primary-green: #28A745;
+            --light-blue: #E7F3FF;
+            --light-green: #E8F5E8;
+            --dark-blue: #0056B3;
+            --dark-green: #1E7E34;
+            --white: #FFFFFF;
+            --light-gray: #F8F9FA;
+            --medium-gray: #E9ECEF;
+            --dark-gray: #343A40;
+            --text-dark: #212529;
+            --text-light: #6C757D;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark-blue);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-blue), var(--primary-green));
+            border-radius: 2px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 123, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: var(--white);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 50px;
+            margin-right: 10px;
+            border-radius: 8px;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark-blue);
+        }
+
+        .logo-text span {
+            color: var(--primary-green);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-blue);
+        }
+
+        .nav-link.active {
+            color: var(--primary-blue);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary-blue);
+        }
+
+        .login-btn {
+            background: var(--primary-green);
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 50px;
+        }
+
+        .login-btn:hover {
+            background: var(--dark-green);
+            color: var(--white);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .bar {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-dark);
+            margin: 3px 0;
+            transition: var(--transition);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(0, 123, 255, 0.9), rgba(40, 167, 69, 0.9)), url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 180px 0 100px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .search-container {
+            display: flex;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            background: var(--white);
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 15px 25px;
+            border: none;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-btn {
+            background: var(--primary-green);
+            color: var(--white);
+            border: none;
+            padding: 0 30px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .search-btn:hover {
+            background: var(--dark-green);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        /* Featured Medicines */
+        .featured-medicines {
+            background-color: var(--light-gray);
+        }
+
+        .medicines-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .medicine-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .medicine-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .medicine-image {
+            height: 200px;
+            background-color: var(--medium-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .medicine-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.1));
+        }
+
+        .medicine-info {
+            padding: 20px;
+        }
+
+        .medicine-name {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--dark-blue);
+        }
+
+        .medicine-desc {
+            color: var(--text-light);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .medicine-price {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--primary-green);
+            margin-bottom: 10px;
+        }
+
+        .availability {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .in-stock {
+            background-color: var(--light-green);
+            color: var(--dark-green);
+        }
+
+        .low-stock {
+            background-color: #FFF3CD;
+            color: #856404;
+        }
+
+        .view-all-container {
+            text-align: center;
+        }
+
+        /* Pharmacy Links */
+        .pharmacy-links {
+            background-color: var(--white);
+        }
+
+        .pharmacy-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .pharmacy-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 5px solid var(--primary-blue);
+        }
+
+        .pharmacy-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .pharmacy-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--white);
+            font-size: 1.8rem;
+        }
+
+        .pharmacy-card h3 {
+            margin-bottom: 15px;
+            color: var(--dark-blue);
+        }
+
+        .pharmacy-card p {
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+
+        /* Services Section */
+        .services {
+            background: linear-gradient(135deg, var(--light-blue), var(--light-green));
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: var(--white);
+            font-size: 2rem;
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            color: var(--dark-blue);
+        }
+
+        .service-card p {
+            color: var(--text-light);
+        }
+
+        /* Health Tips */
+        .health-tips {
+            background-color: var(--white);
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .tip-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .tip-image {
+            height: 200px;
+            background-color: var(--medium-gray);
+            position: relative;
+        }
+
+        .tip-content {
+            padding: 25px;
+        }
+
+        .tip-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--dark-blue);
+        }
+
+        .tip-excerpt {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .read-more {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: var(--transition);
+        }
+
+        .read-more:hover {
+            color: var(--dark-blue);
+            gap: 10px;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, var(--light-blue), var(--light-green));
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details h3 {
+            margin-bottom: 5px;
+            color: var(--dark-blue);
+        }
+
+        .contact-form {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--medium-gray);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--dark-gray);
+            color: var(--white);
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo img {
+            height: 40px;
+            margin-right: 10px;
+            border-radius: 8px;
+        }
+
+        .footer-logo span {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .footer-logo span span {
+            color: var(--primary-green);
+        }
+
+        .footer-section p {
+            margin-bottom: 20px;
+            color: #BDC3C7;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #34495E;
+            border-radius: 50%;
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background-color: var(--primary-blue);
+            transform: translateY(-3px);
+        }
+
+        .footer-section h3 {
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+            color: var(--white);
+            position: relative;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary-blue), var(--primary-green));
+            border-radius: 2px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section ul li a {
+            color: #BDC3C7;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #34495E;
+            color: #BDC3C7;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                flex-direction: column;
+                background-color: var(--white);
+                width: 100%;
+                text-align: center;
+                transition: var(--transition);
+                box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+                padding: 30px 0;
+                gap: 20px;
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .hero-title {
+                font-size: 2.3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .search-container {
+                flex-direction: column;
+                border-radius: 10px;
+            }
+            
+            .search-input {
+                border-radius: 10px 10px 0 0;
+            }
+            
+            .search-btn {
+                border-radius: 0 0 10px 10px;
+                padding: 15px;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .contact-form {
+                padding: 25px;
+            }
+        }
+        .navbar .nav-container img {
+          
+            height: 50px;
+            border-radius: 8px;
+        }    
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+                   <img src="-a5555.png" >
+            <a href="index.html" class="logo">
+                <div class="logo-text">Medi<span>Panacea</span></div>
+            </a>
+       
+            <div class="nav-menu" id="nav-menu">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="about.html" class="nav-link">About Us</a>
+                <a href="medicines.html" class="nav-link">Medicines & Products</a>
+                <a href="pharmacies.html" class="nav-link">Pharmacies & Distributors</a>
+                <a href="blog.html" class="nav-link">Health Tips & Blog</a>
+                <a href="contact.html" class="nav-link">Contact Us</a>
+                <a href="login.html" class="nav-link login-btn">Login</a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Your Trusted Partner in Health & Wellness</h1>
+                <p class="hero-subtitle">Providing quality medicines, pharmaceutical products, and healthcare solutions across Rwanda</p>
+                
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Search for medicines, categories...">
+                    <button class="search-btn"><i class="fas fa-search"></i> Search</button>
+                </div>
+                
+                <!-- Call-to-Action Buttons -->
+                <div class="cta-buttons">
+                    <a href="medicines.html" class="btn btn-primary">Shop Now</a>
+                    <a href="contact.html" class="btn btn-secondary">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Medicines Section -->
+    <section class="featured-medicines">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Medicines</h2>
+                <p>Discover our wide range of quality pharmaceutical products</p>
+            </div>
+            <div class="medicines-grid">
+                <!-- Medicine Card 1 -->
+                <div class="medicine-card">
+                    <div class="medicine-image">
+                       <img src="pracetmol.jpeg" alt="">
+                    </div>
+                    <div class="medicine-info">
+                        <h3 class="medicine-name">Paracetamol 500mg</h3>
+                        <p class="medicine-desc">Pain relief and fever reducer</p>
+                        <div class="medicine-price">RWF 1,500</div>
+                        <div class="availability in-stock">In Stock</div>
+                        <button class="btn btn-outline">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <!-- Medicine Card 2 -->
+                <div class="medicine-card">
+                    <div class="medicine-image">
+                        <img src="amoxicll.jpeg" alt="">
+                    </div>
+                    <div class="medicine-info">
+                        <h3 class="medicine-name">Amoxicillin 250mg</h3>
+                        <p class="medicine-desc">Antibiotic for bacterial infections</p>
+                        <div class="medicine-price">RWF 3,200</div>
+                        <div class="availability in-stock">In Stock</div>
+                        <button class="btn btn-outline">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <!-- Medicine Card 3 -->
+                <div class="medicine-card">
+                    <div class="medicine-image">
+                      <img src="vit c.jpeg" alt="">
+                    </div>
+                    <div class="medicine-info">
+                        <h3 class="medicine-name">Vitamin C 1000mg</h3>
+                        <p class="medicine-desc">Immune system support</p>
+                        <div class="medicine-price">RWF 2,800</div>
+                        <div class="availability low-stock">Low Stock</div>
+                        <button class="btn btn-outline">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <!-- Medicine Card 4 -->
+                <div class="medicine-card">
+                    <div class="medicine-image">
+                     <img src="Ibuprofen 400mg.jpeg" alt="">
+                    </div>
+                    <div class="medicine-info">
+                        <h3 class="medicine-name">Ibuprofen 400mg</h3>
+                        <p class="medicine-desc">Anti-inflammatory pain relief</p>
+                        <div class="medicine-price">RWF 1,800</div>
+                        <div class="availability in-stock">In Stock</div>
+                        <button class="btn btn-outline">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="medicine-card">
+                    <div class="medicine-image">
+                     <img src="Ibuprofen 400mg.jpeg" alt="">
+                    </div>
+                    <div class="medicine-info">
+                        <h3 class="medicine-name">Ibuprofen 400mg</h3>
+                        <p class="medicine-desc">Anti-inflammatory pain relief</p>
+                        <div class="medicine-price">RWF 1,800</div>
+                        <div class="availability in-stock">In Stock</div>
+                        <button class="btn btn-outline">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="medicine-card">
+                    <div class="medicine-image">
+                     <img src="Ibuprofen 400mg.jpeg" alt="">
+                    </div>
+                    <div class="medicine-info">
+                        <h3 class="medicine-name">Ibuprofen 400mg</h3>
+                        <p class="medicine-desc">Anti-inflammatory pain relief</p>
+                        <div class="medicine-price">RWF 1,800</div>
+                        <div class="availability in-stock">In Stock</div>
+                        <button class="btn btn-outline">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="view-all-container">
+                <a href="medicines.html" class="btn btn-outline">View All Medicines</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pharmacy Links -->
+    <section class="pharmacy-links">
+        <div class="container">
+            <div class="section-title">
+                <h2>Find a Pharmacy Near You</h2>
+                <p>We partner with pharmacies across Rwanda to ensure you have access to quality healthcare</p>
+            </div>
+            <div class="pharmacy-cards">
+                <!-- Pharmacy Card 1 -->
+                <div class="pharmacy-card">
+                    <div class="pharmacy-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Kigali Central Pharmacy</h3>
+                    <p>KN 4 Ave, Kigali</p>
+                    <p>Open: 8:00 AM - 10:00 PM</p>
+                    <p>Phone: +250 788 123 456</p>
+                    <a href="pharmacies.html" class="btn btn-small btn-outline">View Details</a>
+                </div>
+                
+                <!-- Pharmacy Card 2 -->
+                <div class="pharmacy-card">
+                    <div class="pharmacy-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Butare Health Center</h3>
+                    <p>Huye, Southern Province</p>
+                    <p>Open: 7:00 AM - 9:00 PM</p>
+                    <p>Phone: +250 788 234 567</p>
+                    <a href="pharmacies.html" class="btn btn-small btn-outline">View Details</a>
+                </div>
+                
+                <!-- Pharmacy Card 3 -->
+                <div class="pharmacy-card">
+                    <div class="pharmacy-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Musanze Medical Store</h3>
+                    <p>Musanze, Northern Province</p>
+                    <p>Open: 8:30 AM - 8:30 PM</p>
+                    <p>Phone: +250 788 345 678</p>
+                    <a href="pharmacies.html" class="btn btn-small btn-outline">View Details</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Healthcare Services</h2>
+                <p>Comprehensive healthcare solutions tailored to meet Rwanda's unique needs</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                       <img src="Medicine Supply.jpeg" alt="">
+                    </div>
+                    <h3>Medicine Supply</h3>
+                    <p>We provide a wide range of quality medicines and pharmaceutical products across Rwanda with guaranteed authenticity and safety.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <img src="Medicine Supply.jpeg" alt="">
+                    </div>
+                    <h3>Healthcare Solutions</h3>
+                    <p>Comprehensive healthcare services and solutions including consultations, medical advice, and health monitoring programs.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Health Education</h3>
+                    <p>We provide health tips, drug safety information, disease prevention education, and wellness programs for communities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Health Tips Section -->
+    <section class="health-tips">
+        <div class="container">
+            <div class="section-title">
+                <h2>Health Tips & Blog</h2>
+                <p>Stay informed with our latest health advice and medical insights</p>
+            </div>
+            <div class="tips-grid">
+                <!-- Tip 1 -->
+                <div class="tip-card">
+                    <div class="tip-image" style="background: linear-gradient(135deg, #6a11cb, #2575fc); display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">
+                        <img src="Preventing Seasonal Flu.jpeg" alt="">
+                    </div>
+                    <div class="tip-content">
+                        <h3 class="tip-title">Preventing Seasonal Flu</h3>
+                        <p class="tip-excerpt">Learn how to protect yourself and your family during flu season with these practical tips and vaccination information.</p>
+                        <a href="blog.html" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Tip 2 -->
+                <div class="tip-card">
+                    <div class="tip-image" style="background: linear-gradient(135deg, #f093fb, #f5576c); display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">
+                        <i class="fas fa-apple-alt"></i>
+                    </div>
+                    <div class="tip-content">
+                        <h3 class="tip-title">Nutrition for Immune Health</h3>
+                        <p class="tip-excerpt">Discover the essential nutrients and foods that can help strengthen your immune system and keep you healthy.</p>
+                        <a href="blog.html" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Tip 3 -->
+                <div class="tip-card">
+                    <div class="tip-image" style="background: linear-gradient(135deg, #4facfe, #00f2fe); display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <div class="tip-content">
+                        <h3 class="tip-title">Exercise for Mental Wellness</h3>
+                        <p class="tip-excerpt">Explore how regular physical activity can improve your mental health and reduce stress in your daily life.</p>
+                        <a href="blog.html" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Get in touch with our healthcare professionals for any inquiries</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Our Location</h3>
+                            <p>KN 4 Ave, Kigali, Rwanda</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Phone Number</h3>
+                            <p>+250 788 123 456</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Email Address</h3>
+                            <p>medipanacearwanda0@gmail.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Working Hours</h3>
+                            <p>Monday - Sunday: 8:00 AM - 8:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3 style="margin-bottom: 20px; color: var(--dark-blue);">Send Us a Message</h3>
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Subject">
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-control" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div style="background: linear-gradient(135deg, #007BFF, #28A745); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; border-radius: 8px;">MP</div>
+                        <span>Medi<span>Panacea</span></span>
+                    </div>
+                    <p>Your trusted partner in health and wellness, providing quality medicines and healthcare solutions across Rwanda.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="medicines.html">Medicines & Products</a></li>
+                        <li><a href="pharmacies.html">Pharmacies</a></li>
+                        <li><a href="blog.html">Health Tips</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#">Medicine Supply</a></li>
+                        <li><a href="#">Healthcare Solutions</a></li>
+                        <li><a href="#">Health Education</a></li>
+                        <li><a href="#">Consultation</a></li>
+                        <li><a href="#">Emergency Services</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li>KN 4 Ave, Kigali, Rwanda</li>
+                        <li>+250 783672575</li>
+                        <li>medipanacearwanda0@gmail.com</li>
+                     
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 MediPanacea Rwanda. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('nav-menu');
+            
+            if (hamburger) {
+                hamburger.addEventListener('click', function() {
+                    hamburger.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                });
+            }
+            
+            // Close mobile menu when clicking on a link
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                });
+            });
+            
+            // Search functionality
+            const searchInput = document.querySelector('.search-input');
+            const searchBtn = document.querySelector('.search-btn');
+            
+            if (searchBtn) {
+                searchBtn.addEventListener('click', function() {
+                    performSearch();
+                });
+                
+                searchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        performSearch();
+                    }
+                });
+            }
+            
+            // Add to cart functionality
+            const addToCartButtons = document.querySelectorAll('.btn-outline');
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const medicineName = this.closest('.medicine-card').querySelector('.medicine-name').textContent;
+                    alert(`Added ${medicineName} to your cart!`);
+                });
+            });
+            
+            // Form validation for contact form
+            const contactForm = document.getElementById('contact-form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    if (validateContactForm()) {
+                        alert('Thank you for your message! We will get back to you soon.');
+                        contactForm.reset();
+                    }
+                });
+            }
+            
+            // Navbar scroll effect
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 50) {
+                    navbar.style.padding = '10px 0';
+                    navbar.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+                } else {
+                    navbar.style.padding = '15px 0';
+                    navbar.style.boxShadow = '0 2px 15px rgba(0, 0, 0, 0.1)';
+                }
+            });
+        });
+
+        // Search function
+        function performSearch() {
+            const searchTerm = document.querySelector('.search-input').value.trim();
+            if (searchTerm) {
+                alert(`Searching for: ${searchTerm}`);
+                // In a real application, you would redirect to the medicines page with the search term
+                // window.location.href = `medicines.html?search=${encodeURIComponent(searchTerm)}`;
+            } else {
+                alert('Please enter a search term');
+            }
+        }
+
+        // Contact form validation
+        function validateContactForm() {
+            const name = document.querySelector('#contact-form input[type="text"]').value.trim();
+            const email = document.querySelector('#contact-form input[type="email"]').value.trim();
+            const message = document.querySelector('#contact-form textarea').value.trim();
+            
+            if (!name) {
+                alert('Please enter your name');
+                return false;
+            }
+            
+            if (!email) {
+                alert('Please enter your email');
+                return false;
+            }
+            
+            if (!isValidEmail(email)) {
+                alert('Please enter a valid email address');
+                return false;
+            }
+            
+            if (!message) {
+                alert('Please enter your message');
+                return false;
+            }
+            
+            return true;
+        }
+
+        // Email validation helper
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+    </script>
+</body>
+</html>
